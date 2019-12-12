@@ -93,7 +93,7 @@ downLoadFile.doSendMsg += DownLoadFile_doSendMsg;//增加下载事件
 ```
 
 ---
-# Tools类-补全篇
+* # Tools类-补全篇
 想启动Minecraft，则需要补全对应的文件
 
 而最不能缺少的时libraries（依赖库），依赖库都是jar类型文件
@@ -143,4 +143,172 @@ namespace SquareMinecraftLauncher.Minecraft
 }
 ```
 只要通过这个数组就可以下载了
+
+可以通过使用Gac类进行下载
+
+## Assets（资源文件）
+资源文件，需要下载的文件量比较大，对于中国用户，启动器开发者可以去筛选掉不必要的语言文件，减轻需下载资源文件的文件量
+
+因为资源文件文件量大的原因，建议将线程设置为3个，每下载完成一个再下一个的方式去下载
+
+来讲讲怎么获取缺少的Assets吧
+
+可以通过Tools类中的MCDownload[] GetMissingAsset(string version)方法
+
+version MC版本
+
+下载方式一样，只不过如果不采用以上我说的方式去下载的话，内存占用率将会很高，cpu很高，想降低它那么就需运用算法进行分次下载
+
+* ## Tools类-方法解释
+
+### 依赖库方法
+public MCDownload[] GetAllFile(string version);
+
+解释：取所有依赖库（包含Naives），参数 version 版本
+
+public MCDownload[] GetAllLibrary(string version);
+
+解释：取所有依赖库（不包含Naives），参数 version 版本
+
+public MCDownload[] GetAllNatives(string version);
+
+解释：取所有Naives，参数 version 版本
+
+public MCDownload[] GetAllTheAsset(string version);
+
+解释：取所有Asset，参数 version 版本
+
+public MCDownload[] GetTheExistingLibrary(string version);
+
+解释：取存在的依赖库（不包含Naives），参数 version 版本
+
+public MCDownload[] GetMissingAsset(string version);
+
+解释：取缺少的Asset，参数 version 版本
+
+public MCDownload[] GetMissingFile(string version);
+
+解释：取缺少的依赖库（包含Naives），参数 version 版本
+
+public MCDownload[] GetMissingLibrary(string version);
+
+解释：取缺少的依赖库（不包含Naives），参数 version 版本
+
+public MCDownload[] GetMissingNatives(string version);
+
+解释：取缺少的Naives，参数 version 版本
+
+### Forge方法
+public bool ForgeExist(string version, ref string ForgeVersion);
+解释：是否存在Forge，参数 版本，返回Forge版本
+
+public bool ForgeExist(string version);
+解释：是否存在Forge，参数 版本
+
+public Task<bool> ForgeInstallation(string ForgePath, string version, string java);
+解释：异步 安装Forge，参数 Forge下载好的路径，版本，java路径（javaw.exe）
+
+public Task<bool> GetCompareForgeVersions(string version);
+解释：异步 Forge比较，参数 版本 注：用于确定是否最新
+
+public string GetLocalForgeVersion(string version);
+解释：取版本安装的Forge版本， 参数 版本
+
+public Task<ForgeList> GetMaxForge(string version);
+解释：异步 取最大的Forge版本， 参数 版本
+
+### Liteloder方法
+
+
+public bool LiteloaderExist(string version);
+
+解释：是否存在Liteloader，参数 版本
+
+public bool LiteloaderExist(string version, ref string LiteloaderVersion);
+
+解释：是否存在Liteloader，参数 版本，返回Liteloader版本
+
+public Task<bool> liteloaderInstall(string version);
+
+解释：异步 安装Liteloader，参数 版本
+
+### OptiFine方法
+public bool OptifineExist(string version);
+
+解释：是否存在Optifine，参数 版本
+
+public bool OptifineExist(string version, ref string OptifineVersion);
+
+解释：是否存在Optifine，参数 版本，返回Optifine版本
+
+public Task<bool> OptifineInstall(string version, string patch);
+
+解释：异步 Optifine安装，参数 版本，patch 注：patch参数可以通过OptifineList数组中获得
+
+### 登录相关方法
+public UnifiedPass GetUnifiedPass(string ID, string username, string password);
+
+解释：取统一通行证token，uuid，name， 参数 服务器ID，账号，密码
+
+public UnifiedPassesTheSkin[] GetUnifiedPassesTheSkin(string ID, string username, string password);
+
+解释：取统一通行证皮肤， 参数 服务器ID，账号，密码
+
+public Getlogin MinecraftLogin(string username, string password);
+
+解释：取我的世界正版登录token，uuid，name， 参数 账号，密码
+
+public Skin GetAuthlib_Injector(string yggdrasilURL, string username, string password);
+
+解释：yggdrasil登录， 参数：皮肤站提供的yggdrasil地址，账号，密码
+
+### 其他方法
+public bool ChangeTheTitle(string Text);
+
+解释：修改游戏标题， 参数：修改标题内容 注：需等待游戏启动成功后再调用该方法，否则将无效
+
+public void DownloadSourceInitialization(DownloadSource downloadSource);
+
+解释：下载初始化， 参数：下载方式 注：下载方式有两种：bmclapi和官方下载
+
+public AllTheExistingVersion[] GetAllTheExistingVersion();
+
+解释：取本地存在的版本
+
+public string GetJavaPath();
+
+解释：取Java路径（javaw.exe）
+
+public MemoryInformation GetMemorySize();
+
+解释：取合适内存
+
+public int GetOSBit();
+
+解释：取系统位数
+
+public ServerInfo GetServerInformation(string ip, int port);
+
+解释：取服务器状态， 参数 ip地址，端口号
+
+public void UninstallTheExpansionPack(ExpansionPack ExpansionPack, string version);
+
+解释：卸载扩展包（Forge等）， 参数 需卸载的扩展包，版本
+
+### 取列表方法
+public Task<MCVersionList[]> GetMCVersionList();
+
+解释：异步 取下载MC版本列表
+
+public Task<OptiFineList[]> GetOptiFineList(string version);
+
+解释：异步 取下载OptiFine列表， 参数：版本
+
+public Task<LiteloaderList[]> GetLiteloaderList();
+
+解释：异步 取下载Liteloader列表
+
+public Task<ForgeList[]> GetForgeList(string version);
+
+解释：异步 取下载Forge列表， 参数：版本
 # 后续未完成。
