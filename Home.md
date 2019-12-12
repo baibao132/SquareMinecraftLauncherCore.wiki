@@ -159,7 +159,7 @@ version MC版本
 
 下载方式一样，只不过如果不采用以上我说的方式去下载的话，内存占用率将会很高，cpu很高，想降低它那么就需运用算法进行分次下载
 
-* ## Tools类-方法解释
+* # Tools类-方法解释
 
 ### 依赖库方法
 public MCDownload[] GetAllFile(string version);
