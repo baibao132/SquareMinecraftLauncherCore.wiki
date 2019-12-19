@@ -311,4 +311,19 @@ public Task<LiteloaderList[]> GetLiteloaderList();
 public Task<ForgeList[]> GetForgeList(string version);
 
 解释：异步 取下载Forge列表， 参数：版本
-# 后续未完成。
+* # 自动安装
+## Forge自动安装
+
+Forge自动安装可以在tools类找到
+
+我们先看看Forge自动安装方法要哪些参数
+
+public Task<bool> ForgeInstallation(string ForgePath, string version, string java);
+
+ForgePath是Forge下载路径，默认：取下载地址的默认下载路径
+
+version是安装的版本，如果安装版本与Forge指定版本不符，则将会出现启动错误，或被抛出异常
+
+java是java路径，提供这个参数是为了1.13及以上版本提供安装
+
+# 后续未完成
