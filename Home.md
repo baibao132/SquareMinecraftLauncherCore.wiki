@@ -45,7 +45,7 @@ game.LogEvent += new Game.LogDel(log);//log事件
 game.ErrorEvent += new Game.ErrorDel(error);//错误事件
 ```
 
-error事件中有个属性SeriousError，用于获取严重的错误，也就是导致游戏崩溃的错误
+错误时间error参数中有个属性SeriousError，用于获取严重的错误，也就是导致游戏崩溃的错误
 
 ---
 * ## 常用类
@@ -322,7 +322,7 @@ public Task<bool> ForgeInstallation(string ForgePath, string version, string jav
 
 ForgePath是Forge下载路径，默认：取下载地址的默认下载路径
 
-version是安装的版本，如果安装版本与Forge指定版本不符，则将会出现启动错误，或被抛出异常
+version是需安装的MC版本，如果安装版本与Forge指定版本不符，则将会出现启动错误，或被抛出异常
 
 java是java路径，提供这个参数是为了1.13及以上版本提供安装
 
