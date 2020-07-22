@@ -1,6 +1,6 @@
 # SquareMinecraftLauncherCore开发文档
 * ##  一行代码快速启动
-![](http://118.31.6.246/libraries/SG.png)
+![](http://106.15.229.246/libraries/SG.png)
 
 共有六个重载
 
@@ -60,7 +60,7 @@ game.ErrorEvent += new Game.ErrorDel(error);//错误事件
 `SquareMinecraftLauncher.Minecraft.Tools tools = new SquareMinecraftLauncher.Minecraft.Tools();`
 
 ### 取下载地址类 MinecraftDownload
-![](http://118.31.6.246/libraries/MD.png)
+![](http://106.15.229.246/libraries/MD.png)
 
 DownloadLiteloader和DownloadOptifine一般是用不到的，补全时会自动下载这些扩展
 后续的自动安装如何安装后续会一一说明
@@ -108,7 +108,8 @@ Assets（资源文件）这一项补全，可以补全或不补全，主要还�
 Natives是需要解压的，但无需担心这个，游戏启动时我们会自动解压Natives
 
 我们来看看补全libraries需要用到哪些方法
-![](http://118.31.6.246/libraries/bqlib.png)
+
+![](http://106.15.229.246/libraries/bqlib.png)
 
 一般来说都会调用public MCDownload[] GetMissingFile(string version);方法
 
