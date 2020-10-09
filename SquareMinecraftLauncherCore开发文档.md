@@ -1,4 +1,3 @@
-# SquareMinecraftLauncherCore开发文档
 * ##  一行代码快速启动
 ![](http://106.15.229.246/libraries/SG.png)
 
