@@ -365,4 +365,4 @@ public async Task<bool> FabricmcVersionInstall(string version,string loaderVersi
 
 解释：异步 Fabric自动安装 ,参数 版本 获取的Fabric列表数组里的元素内容
 
-## 后续将讲解Assets文件下载算法
+## 后续将说明Assets文件下载算法
