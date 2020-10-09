@@ -362,7 +362,7 @@ public async Task OptifineInstall(string version, string patch)
 
 Version MC version.
 
-Patch is the patch content in the element item that needs to be installed in the array returned by the MC version Optifine. patch 内容
+Patch is the patch content in the element item that needs to be installed in the array returned by the MC version Optifine patch text 
 
 * # Fabric installs and gets .
 
@@ -376,6 +376,6 @@ Explanation: Asynchronously gets fabric Fabric list, parameter MC version.
 
 public async Task FabricmcVersionInstall(string version,string loaderVersion)
 
-Explanation: Asynchronous Fabric is installed automatically, parameter 参数 version gets the element content in the Fabric list array.
+Explanation: Asynchronous Fabric is installed automatically, parameter version gets the element content in the Fabric list array.
 
 * # The Assets file download algorithm will be explain
