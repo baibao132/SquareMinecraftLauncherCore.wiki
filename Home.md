@@ -246,6 +246,12 @@ public Task<bool> OptifineInstall(string version, string patch);
 
 解释：异步 Optifine安装，参数 版本，patch 注：patch参数可以通过OptifineList数组中获得
 
+### Fabric相关方法
+
+public bool FabricExist(string version);
+
+解释：Fabric是否存在 ， 参数 MC版本
+
 ### 登录相关方法
 public UnifiedPass GetUnifiedPass(string ID, string username, string password);
 
@@ -264,6 +270,11 @@ public Skin GetAuthlib_Injector(string yggdrasilURL, string username, string pas
 解释：yggdrasil登录， 参数：皮肤站提供的yggdrasil地址，账号，密码
 
 ### 其他方法
+
+public void SetMinecraftFilesPath(string Path) 
+
+解释：修改.Minecraft路径  参数:新.minecraft路径(无需指定到.minecraft文件夹里，只能指定到.minecraft文件夹外)
+
 public bool ChangeTheTitle(string Text);
 
 解释：修改游戏标题， 参数：修改标题内容 注：需等待游戏启动成功后再调用该方法，否则将无效
@@ -327,4 +338,31 @@ version是需安装的MC版本，如果安装版本与Forge指定版本不符，
 
 java是java路径，提供这个参数是为了1.13及以上版本提供安装
 
-# 后续未完成
+## Liteloader自动安装
+
+该函数可以在tools类中找到
+
+public async Task<bool> liteloaderInstall(string version)
+
+version MC版本
+
+## Optifine自动安装
+
+public async Task<bool> OptifineInstall(string version, string patch)
+version MC版本
+
+patch 是获取该MC版本Optifine返回的数组中的需要安装的元素项里的patch内容
+
+* # Fabric安装和获取
+
+## Fabric获取
+
+public async Task<string[]> FabricmcList(string version)
+
+解释: 异步 获取Fabric列表 ，参数 MC版本
+
+public async Task<bool> FabricmcVersionInstall(string version,string loaderVersion)
+
+解释：异步 Fabric自动安装 ,参数 版本 获取的Fabric列表数组里的元素内容
+
+## 后续将讲解Assets文件下载算法
