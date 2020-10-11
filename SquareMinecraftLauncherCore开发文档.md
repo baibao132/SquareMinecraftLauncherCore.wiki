@@ -44,7 +44,7 @@ game.LogEvent += new Game.LogDel(log);//log事件
 game.ErrorEvent += new Game.ErrorDel(error);//错误事件
 ```
 
-错误时间error参数中有个属性SeriousError，用于获取严重的错误，也就是导致游戏崩溃的错误
+错误事件error参数中有个属性SeriousError，用于获取严重的错误，也就是导致游戏崩溃的错误
 
 ---
 * ## 常用类
