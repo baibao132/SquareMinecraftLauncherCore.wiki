@@ -44,7 +44,7 @@ Game. LogEvent s.new  Game.LogDel(log); //log event.
 Game. ErrorEvent . . . new  Game.ErrorDel(error);(error);// Error event.
 ```
 
-The error time error parameter has a property, SeriousError,thatis, the error that caused the game to crash.
+The error events error parameter has a property, SeriousError,thatis, the error that caused the game to crash.
 
 * # Common classes
 
