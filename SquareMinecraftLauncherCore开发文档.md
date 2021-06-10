@@ -1,5 +1,4 @@
 * ##  一行代码快速启动
-![](http://106.15.229.246/libraries/SG.png)
 
 共有六个重载
 
@@ -7,9 +6,9 @@
 
 string version    MC版本
 
-string java      java路径
+string java      java路径(精确到javaw.exe或java.exe[带日志])
 
-int RAM          java虚拟内存大小，一般为512，1024
+int RAM          java虚拟内存大小，一般为512，1024(MB)
 
 string name      游戏名，支持中文
 
@@ -33,8 +32,8 @@ string password     正版登录密码
 例：
 
 ```
-SquareMinecraftLauncher.Minecraft.Game game = new SquareMinecraftLauncher.Minecraft.Game();//声明对象`
-await game.StartGame(DIYvar.Main1.GameVersion.Text, DIYvar.Main1.javaw.Text, Convert.ToInt32(DIYvar.Main1.RAM.Text), TB1.Text, DIYvar.Main1.JVM.Text, arg);
+SquareMinecraftLauncher.Minecraft.Game game = new SquareMinecraftLauncher.Minecraft.Game();//声明对象
+await game.StartGame("1.7.10", GetJavaInstallationPath() + @"\bin\javaw.exe", 4096, "Ayndpa");
 ```
 
 游戏事件：
@@ -50,7 +49,6 @@ game.ErrorEvent += new Game.ErrorDel(error);//错误事件
 * ## 常用类
 大部分关于Minecraft的操作都在Tools类中
 我们来看看Tools类中有哪些方法吧！
-![](http://118.31.6.246/libraries/tools.png)
 
 对于相关方法只解释部分
 
@@ -59,7 +57,6 @@ game.ErrorEvent += new Game.ErrorDel(error);//错误事件
 `SquareMinecraftLauncher.Minecraft.Tools tools = new SquareMinecraftLauncher.Minecraft.Tools();`
 
 ### 取下载地址类 MinecraftDownload
-![](http://106.15.229.246/libraries/MD.png)
 
 DownloadLiteloader和DownloadOptifine一般是用不到的，补全时会自动下载这些扩展
 后续的自动安装如何安装后续会一一说明
@@ -107,8 +104,6 @@ Assets（资源文件）这一项补全，可以补全或不补全，主要还�
 Natives是需要解压的，但无需担心这个，游戏启动时我们会自动解压Natives
 
 我们来看看补全libraries需要用到哪些方法
-
-![](http://106.15.229.246/libraries/bqlib.png)
 
 一般来说都会调用public MCDownload[] GetMissingFile(string version);方法
 
@@ -366,8 +361,6 @@ public async Task<bool> FabricmcVersionInstall(string version,string loaderVersi
 
 ## Assets文件下载算法
 
-![](http://47.116.65.41/wp-content/uploads/2020/10/SquareMinecraftLauncherCoreGac%E7%B1%BB%E4%B8%8B%E8%BD%BD%E7%AE%97%E6%B3%95%E8%AF%A6%E8%A7%A3_01.png)
-
 ```
 public class GacDownload
     {
@@ -456,8 +449,3 @@ public class GacDownload
         }
     }
 ```
-
-CPU和内存占用率
-
-![](http://47.116.65.41/wp-content/uploads/2020/10/Image-009.jpg)
-![](http://47.116.65.41/wp-content/uploads/2020/10/Image-008.jpg)
