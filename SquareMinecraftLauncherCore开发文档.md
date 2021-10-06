@@ -270,6 +270,29 @@ public Skin GetAuthlib_Injector(string yggdrasilURL, string username, string pas
 
 解释：yggdrasil登录， 参数：皮肤站提供的yggdrasil地址，账号，密码
 
+## 微软登录
+
+微软登录分为三个类，MinecraftLogin，MicrosoftLogin，Xbox
+
+在第一次登录时一定要执行microsoftLogin.Login()进行微软登录，然后调用microsoftLogin.GetToken()获取微软Token，其中access_token可直接登录，而refresh_token是在以后需要进行微软登录时获取有效的MinecraftToken的微软Token。所以refresh_token需妥善保存，以后登录时需要用到。
+
+```
+//第一次启动时可以直接这样调用，可以直接获取Minecraft的Token
+MicrosoftLogin microsoftLogin = new MicrosoftLogin();
+Xbox XboxLogin = new Xbox();
+string Minecraft_Token = new MinecraftLogin().GetToken(XboxLogin.XSTSLogin(XboxLogin.GetToken(microsoftLogin.GetToken(microsoftLogin.Login()).access_token)));
+```
+
+```
+//之后的获取MinecraftToken方法
+MicrosoftLogin microsoftLogin = new MicrosoftLogin();
+Xbox XboxLogin = new Xbox();
+string refresh_token = "之前保存的refresh_token";
+string Minecraft_Token = new MinecraftLogin().GetToken(XboxLogin.XSTSLogin(XboxLogin.GetToken(refresh_token)));
+```
+
+以上就是微软登录的正确方式
+
 ### 其他方法
 
 public void SetMinecraftFilesPath(string Path) 
