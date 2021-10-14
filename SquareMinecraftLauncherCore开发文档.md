@@ -288,7 +288,14 @@ string Minecraft_Token = new MinecraftLogin().GetToken(XboxLogin.XSTSLogin(XboxL
 MicrosoftLogin microsoftLogin = new MicrosoftLogin();
 Xbox XboxLogin = new Xbox();
 string refresh_token = "之前保存的refresh_token";
-string Minecraft_Token = new MinecraftLogin().GetToken(XboxLogin.XSTSLogin(XboxLogin.GetToken(refresh_token)));
+string Minecraft_Token = new MinecraftLogin().GetToken(XboxLogin.XSTSLogin(XboxLogin.GetToken(microsoftLogin.RefreshingTokens(refresh_token)));
+```
+uuid和name的获取
+```
+MinecraftLogin minecraftlogin = new MinecraftLogin();
+var Minecraft = minecraftLogin.GetMincraftuuid("获取的Minecraft_Token");
+string uuid = Minecraft.uuid;
+string name = Minecraft.name;
 ```
 
 以上就是微软登录的正确方式
