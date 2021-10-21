@@ -270,6 +270,10 @@ public Skin GetAuthlib_Injector(string yggdrasilURL, string username, string pas
 
 解释：yggdrasil登录， 参数：皮肤站提供的yggdrasil地址，账号，密码
 
+public string GetMinecraftSkin(string uuid);
+
+解释：取我的世界正版皮肤， 参数 uuid
+
 ## 微软登录
 
 微软登录分为三个类，MinecraftLogin，MicrosoftLogin，Xbox
