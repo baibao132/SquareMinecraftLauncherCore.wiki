@@ -1,0 +1,1 @@
+[ SquareMinecraftLauncherCore开发文档 (中文 Chinese) 文档打不开时可以用它🥰](http://www.baibaoblog.cn:81/)
