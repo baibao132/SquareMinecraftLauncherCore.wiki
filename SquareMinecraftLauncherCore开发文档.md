@@ -1,5 +1,5 @@
 * ##  使用前须知
-由于.NET中默认连接数的限制，您需要手动覆盖默认连接数以确保中的某些方法能够正常执行。
+由于.NET中默认连接数的限制，您需要手动覆盖默认连接数以确保中的某些函数能够正常执行。
 您可以在App.xaml.cs或程序的入口点添加以下代码完成修改(最大值不能超过1024)
 ```
 ServicePointManager.DefaultConnectionLimit = 512;
@@ -55,9 +55,9 @@ game.ErrorEvent += new Game.ErrorDel(error);//错误事件
 ---
 * ## 常用类
 大部分关于Minecraft的操作都在Tools类中
-我们来看看Tools类中有哪些方法吧！
+我们来看看Tools类中有哪些函数吧！
 
-对于相关方法只解释部分
+对于相关函数只解释部分
 
 声明：
 
@@ -110,15 +110,15 @@ Assets（资源文件）这一项补全，可以补全或不补全，主要还�
 
 Natives是需要解压的，但无需担心这个，游戏启动时我们会自动解压Natives
 
-我们来看看补全libraries需要用到哪些方法
+我们来看看补全libraries需要用到哪些函数
 
-一般来说都会调用public MCDownload[] GetMissingFile(string version);方法
+一般来说都会调用public MCDownload[] GetMissingFile(string version);函数
 
 所以就以它为例吧
 
 string version   MC版本
 
-该方法会提供出缺少的依赖库（包括Natives）
+该函数会提供出缺少的依赖库（包括Natives）
 
 它的返回值为MCDownload数组
 
@@ -155,15 +155,15 @@ namespace SquareMinecraftLauncher.Minecraft
 
 来讲讲怎么获取缺少的Assets吧
 
-可以通过Tools类中的MCDownload[] GetMissingAsset(string version)方法
+可以通过Tools类中的MCDownload[] GetMissingAsset(string version)函数
 
 version MC版本
 
 下载方式一样，只不过如果不采用以上我说的方式去下载的话，内存占用率将会很高，cpu很高，想降低它那么就需运用算法进行分次下载
 
-* # Tools类-方法解释
+* # Tools类-函数解释
 
-### 依赖库方法
+### 依赖库函数
 public MCDownload[] GetAllFile(string version);
 
 解释：取所有依赖库（包含Naives），参数 version 版本
@@ -200,7 +200,7 @@ public MCDownload[] GetMissingNatives(string version);
 
 解释：取缺少的Naives，参数 version 版本
 
-### Forge方法
+### Forge函数
 public bool ForgeExist(string version, ref string ForgeVersion);
 解释：是否存在Forge，参数 版本，返回Forge版本
 
@@ -219,7 +219,7 @@ public string GetLocalForgeVersion(string version);
 public Task<ForgeList> GetMaxForge(string version);
 解释：异步 取最大的Forge版本， 参数 版本
 
-### Liteloder方法
+### Liteloder函数
 
 
 public bool LiteloaderExist(string version);
@@ -234,7 +234,7 @@ public Task<bool> liteloaderInstall(string version);
 
 解释：异步 安装Liteloader，参数 版本
 
-### OptiFine方法
+### OptiFine函数
 public bool OptifineExist(string version);
 
 解释：是否存在Optifine，参数 版本
@@ -247,13 +247,13 @@ public Task<bool> OptifineInstall(string version, string patch);
 
 解释：异步 Optifine安装，参数 版本，patch 注：patch参数可以通过OptifineList数组中获得
 
-### Fabric相关方法
+### Fabric相关函数
 
 public bool FabricExist(string version);
 
 解释：Fabric是否存在 ， 参数 MC版本
 
-### 登录相关方法
+### 登录相关函数
 public UnifiedPass GetUnifiedPass(string ID, string username, string password);
 
 解释：取统一通行证token，uuid，name， 参数 服务器ID，账号，密码
@@ -278,13 +278,14 @@ public Skin GetAuthlib_Injector(string yggdrasilURL, string username, string pas
 
 ```
 //第一次启动时可以直接这样调用，可以直接获取Minecraft的Token
-MicrosoftLogin microsoftLogin = new MicrosoftLogin();
+bool auto = false;//true是登录电脑设置里的微软账户，false是登录其他账户
+MicrosoftLogin microsoftLogin = new MicrosoftLogin(auto);
 Xbox XboxLogin = new Xbox();
 string Minecraft_Token = new MinecraftLogin().GetToken(XboxLogin.XSTSLogin(XboxLogin.GetToken(microsoftLogin.GetToken(microsoftLogin.Login()).access_token)));
 ```
 
 ```
-//之后的获取MinecraftToken方法
+//之后的获取MinecraftToken函数
 MicrosoftLogin microsoftLogin = new MicrosoftLogin();
 Xbox XboxLogin = new Xbox();
 string refresh_token = "之前保存的refresh_token";
@@ -300,7 +301,7 @@ string name = Minecraft.name;
 
 以上就是微软登录的正确方式
 
-### 其他方法
+### 其他函数
 
 public void SetMinecraftFilesPath(string Path) 
 
@@ -308,7 +309,7 @@ public void SetMinecraftFilesPath(string Path)
 
 public bool ChangeTheTitle(string Text);
 
-解释：修改游戏标题， 参数：修改标题内容 注：需等待游戏启动成功后再调用该方法，否则将无效
+解释：修改游戏标题， 参数：修改标题内容 注：需等待游戏启动成功后再调用该函数，否则将无效
 
 public void DownloadSourceInitialization(DownloadSource downloadSource);
 
@@ -318,7 +319,7 @@ public AllTheExistingVersion[] GetAllTheExistingVersion();
 
 解释：取本地存在的版本
 
-public string GetJavaPath();
+public List<JavaVersion> GetJavaPath();
 
 解释：取Java路径（javaw.exe）
 
@@ -338,7 +339,7 @@ public void UninstallTheExpansionPack(ExpansionPack ExpansionPack, string versio
 
 解释：卸载扩展包（Forge等）， 参数 需卸载的扩展包，版本
 
-### 取列表方法
+### 取列表函数
 public Task<MCVersionList[]> GetMCVersionList();
 
 解释：异步 取下载MC版本列表
@@ -359,7 +360,7 @@ public Task<ForgeList[]> GetForgeList(string version);
 
 Forge自动安装可以在tools类找到
 
-我们先看看Forge自动安装方法要哪些参数
+我们先看看Forge自动安装函数要哪些参数
 
 public Task<bool> ForgeInstallation(string ForgePath, string version, string java);
 
@@ -486,3 +487,122 @@ public class GacDownload
         }
     }
 ```
+* # CurseForge函数
+
+CurseForge涉及到CurseForge，ModCurseForge，ModpackCurseForge，ResourcePackCurseForge，WorldCurseForge 这几个类和CurseForgeInterface接口
+
+## CurseForgeInterface接口
+
+接口中有以下函数
+
+搜索：                             name：搜索名
+
+Task<List<CurseForgeItem>> Search(string name);
+
+热门：
+
+Task<List<CurseForgeItem>> popular();
+
+取下载地址            LatestFilesItem：CurseForgeItem里的LatestFilesItem[]元素
+
+MCDownload download(GameVersionLatestFilesItem LatestFilesItem);
+
+安装               download：下载地址
+
+Task<bool> Install(MCDownload download);
+
+## CurseForgeItem类
+
+```
+        public class AttachmentsItem
+        {
+            /// <summary>
+            /// 图片或详情图
+            /// </summary>
+            public string thumbnailUrl { get; set; }
+        }
+
+
+        public class CategoriesItem
+        {
+            /// <summary>
+            /// 类别名
+            /// </summary>
+            public string name { get; set; }
+            /// <summary>
+            /// 类别图片
+            /// </summary>
+            public string url { get; set; }
+        }
+
+        public class GameVersionLatestFilesItem
+        {
+            /// <summary>
+            /// 游戏版本
+            /// </summary>
+            public string gameVersion { get; set; }
+            /// <summary>
+            /// 
+            /// </summary>
+            internal int projectFileId { get; set; }
+            /// <summary>
+            /// 文件名
+            /// </summary>
+            public string projectFileName { get; set; }
+        }
+
+        public class CurseForgeItem
+    {
+            internal int id { get; set; }
+            /// <summary>
+            /// 名称
+            /// </summary>
+            public string name { get; set; }
+            /// <summary>
+            /// 图标及详情图片
+            /// </summary>
+            public List<AttachmentsItem> attachments { get; set; }
+        /// <summary>
+        /// curseforge页面
+        /// </summary>
+        public string websiteUrl { get; set; }
+        /// <summary>
+        /// 说明
+        /// </summary>
+            public string summary { get; set; }
+            /// <summary>
+            /// 类别
+            /// </summary>
+            public List<CategoriesItem> categories { get; set; }
+            /// <summary>
+            /// 文件详情
+            /// </summary>
+            public List<GameVersionLatestFilesItem> gameVersionLatestFiles { get; set; }
+        }
+```
+
+## CurseForge继承类
+
+以下是ModCurseForge，ModpackCurseForge，ResourcePackCurseForge，WorldCurseForge解释
+
+ModCurseForge，ModpackCurseForge，ResourcePackCurseForge，WorldCurseForge继承于CurseForgeInterface接口
+```
+CurseForgeInterface CurseForge = new ModCurseForge();//声明对象
+CurseForgeInterface CurseForge = new ModpackCurseForge();//声明对象
+CurseForgeInterface CurseForge = new ResourcePackCurseForge();//声明对象
+CurseForgeInterface CurseForge = new WorldCurseForge();//声明对象
+```
+后续操作与CurseForgeInterface接口说明相同
+
+例：
+```
+CurseForgeInterface CurseForge = new ModCurseForge();
+var item = await CurseForge.popular();
+foreach(var i in item)
+{
+      Console.WriteLine(i.name + "   " + i.summary);//name名称 summary说明
+}
+CurseForge.download(item[0].gameVersionLatestFiles[0]);//下载
+```
+
+
