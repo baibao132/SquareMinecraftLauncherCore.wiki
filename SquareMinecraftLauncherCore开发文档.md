@@ -604,5 +604,25 @@ foreach(var i in item)
 }
 CurseForge.download(item[0].gameVersionLatestFiles[0]);//下载
 ```
+## CurseForge类
 
+可以通过该类获取CurseForge类别和CurseForge支持的版本
+
+取CurseForge支持的游戏版本
+
+public async Task<string[]> GetVersion()
+
+取CurseForge类别
+
+public async Task<List<category>> Getcategory()
+
+该类可用于筛选类别和版本
+
+例：
+
+```
+CurseForge curse = new CurseForge();
+var obj = await curse.Getcategory();//取类别
+string[] version = await curse.GetVersion();//取CurseForge支持的版本
+```
 
