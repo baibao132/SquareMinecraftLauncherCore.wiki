@@ -243,7 +243,7 @@ public bool OptifineExist(string version, ref string OptifineVersion);
 
 解释：是否存在Optifine，参数 版本，返回Optifine版本
 
-public Task<bool> OptifineInstall(string version, string patch);
+public Task<bool> OptifineInstall(string version, string patch,string javapath);
 
 解释：异步 Optifine安装，参数 版本，patch 注：patch参数可以通过OptifineList数组中获得
 
@@ -251,7 +251,7 @@ public Task<bool> OptifineInstall(string version, string patch);
 
 public bool FabricExist(string version);
 
-解释：Fabric是否存在 ， 参数 MC版本
+解释：Fabric是否存在 ， 参数 MC版本   
 
 ### 登录相关函数
 public UnifiedPass GetUnifiedPass(string ID, string username, string password);
@@ -560,3 +560,23 @@ var obj = await curse.Getcategory();//取类别
 string[] version = await curse.GetVersion();//取CurseForge支持的版本
 ```
 
+#联机功能
+
+##服务端
+
+服务端用于提供给开启联机的玩家
+
+```
+SquareMinecraftLauncher.Online.Server server = new SquareMinecraftLauncher.Online.Server(端口号);
+string code = server.Start();//接收邀请码，让玩家将该邀请码发至他的好友
+
+```
+
+##客户端
+
+客户端用于提供给要连接的玩家
+
+```
+            SquareMinecraftLauncher.Online.Client client = new SquareMinecraftLauncher.Online.Client("邀请码");
+            string ip = client.Start();//返回ip地址，用户通过在多人游戏中输入该ip地址就可进行联机，也可以由开发者增加后置参数进行自动进入联机
+```
