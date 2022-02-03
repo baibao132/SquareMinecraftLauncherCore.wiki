@@ -560,9 +560,9 @@ var obj = await curse.Getcategory();//取类别
 string[] version = await curse.GetVersion();//取CurseForge支持的版本
 ```
 
-#联机功能
+# 联机功能
 
-##服务端
+## 服务端
 
 服务端用于提供给开启联机的玩家
 
@@ -572,7 +572,7 @@ string code = server.Start();//接收邀请码，让玩家将该邀请码发至�
 
 ```
 
-##客户端
+## 客户端
 
 客户端用于提供给要连接的玩家
 
