@@ -583,7 +583,7 @@ string code = server.Start();//接收邀请码，让玩家将该邀请码发至�
 
 ## 联机mod上传及下载
 
-POST http://www.baibaoblog.cn:84/Download?DownloadToken=返回的DownloadToken&LauncherToken=启动器Token
+GET http://www.baibaoblog.cn:84/Download?DownloadToken=返回的DownloadToken&LauncherToken=启动器Token
 PUT http://www.baibaoblog.cn:84/Update?UpdateToken=返回的UpdateToken&LauncherToken=启动器Token
 
 启动器开发者可以在当中配置自己的配置文件（版本，forge版本，或者携带其他加载器 光影都可以），上传时打包成zip格式进行上传 只能上传一次
